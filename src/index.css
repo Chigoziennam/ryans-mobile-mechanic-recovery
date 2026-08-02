@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-shell-100 font-sans text-plum-700 antialiased;
+    overflow-x: hidden;
+  }
+  /* Barlow Condensed carries the "motorway signage" load — tall, condensed display. */
+  .font-display {
+    letter-spacing: 0.005em;
+  }
+  ::selection {
+    @apply bg-rose-500 text-shell-50;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-shell-200;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-lilac-300;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-rose-500;
+  }
+}
+
+@layer components {
+  /* Carbon glass — a raised panel on the dark page, chrome hairline, faint lift. */
+  .glass {
+    @apply border border-white/8 bg-white/[0.03] shadow-lift backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-white/[0.05] shadow-lift backdrop-blur-2xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2
+      focus-visible:ring-offset-shell-100 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* The hi-vis yellow primary — one strong action per view. Dark ink on yellow. */
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-rose-400 to-rose-500 font-bold text-shell-50 shadow-petal
+      hover:brightness-105 active:scale-[0.98];
+  }
+  /* Amber — the single "warning-light" moment: the reminder / MOT CTA. */
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-500 text-shell-50 shadow-gold
+      hover:brightness-105 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-white/12 bg-white/[0.04] text-plum-700 hover:border-rose-500 hover:text-plum-900 active:scale-[0.98];
+  }
+  /* Chrome button — near-white on carbon, for a secondary hard-edged action. */
+  .btn-ink {
+    @apply btn bg-plum-900 text-shell-50 hover:bg-white active:scale-[0.98];
+  }
+  .eyebrow {
+    @apply font-mono text-[0.68rem] font-bold uppercase tracking-[0.28em] text-rose-400;
+  }
+  .h-display {
+    @apply font-display font-extrabold uppercase leading-[0.98] tracking-[-0.02em] text-plum-900;
+  }
+  .card {
+    @apply glass rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-rose-500/40 hover:shadow-petal;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/12 bg-shell-200 px-4 py-3 text-sm text-plum-900
+      placeholder:text-plum-400 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/30;
+  }
+  .chip {
+    @apply rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-plum-600 transition
+      hover:border-rose-500/60 hover:text-plum-900;
+  }
+  .chip-on {
+    @apply border-rose-400 bg-rose-500 font-bold text-shell-50 hover:text-shell-50;
+  }
+  /* The blue→amber shine — two or three times a page, never more. */
+  .gilt {
+    @apply bg-gradient-to-r from-rose-400 via-rose-500 to-champagne-400 bg-clip-text text-transparent;
+  }
+  /* Pure amber text — a couple of warning-light accents. */
+  .gold {
+    @apply bg-gradient-to-br from-champagne-300 via-champagne-400 to-champagne-500 bg-clip-text text-transparent;
+  }
+  .price {
+    @apply font-display font-bold uppercase tracking-tight text-champagne-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-bar {
+    scrollbar-width: none;
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+  /* A faint blueprint grid — this is what makes the carbon read as "workshop"
+     rather than an unstyled black div. */
+  .blueprint {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  /* A brushed-metal hairline treatment for card tops. */
+  .chrome-edge {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  /* A UK number-plate look, reused by the reg inputs and the plate badge. */
+  .plate {
+    @apply font-display font-extrabold uppercase tracking-[0.06em];
+    background: linear-gradient(180deg, #ffd400 0%, #ffcc00 100%);
+    color: #0a0a0a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
